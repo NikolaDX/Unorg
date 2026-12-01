@@ -1,0 +1,253 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "#%@, %lld headings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "#%1$@, %2$lld headings"
+          }
+        }
+      }
+    },
+    "%@  %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@  %2$@"
+          }
+        }
+      }
+    },
+    "%@ #%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ #%2$@"
+          }
+        }
+      }
+    },
+    "Add" : {
+
+    },
+    "Add a tag" : {
+
+    },
+    "Add Column Right" : {
+
+    },
+    "Add Row Below" : {
+
+    },
+    "Add Row or Column" : {
+
+    },
+    "Add tag" : {
+
+    },
+    "Add Tag" : {
+
+    },
+    "All Tags" : {
+
+    },
+    "Body" : {
+
+    },
+    "Cancelled" : {
+
+    },
+    "Completed (%lld)" : {
+
+    },
+    "Completed: %@" : {
+
+    },
+    "Couldn't Load Notes" : {
+
+    },
+    "Couldn't Open Notes" : {
+
+    },
+    "Date" : {
+
+    },
+    "Deadline" : {
+
+    },
+    "Deadline: %@" : {
+
+    },
+    "Delete Column" : {
+
+    },
+    "Delete Row" : {
+
+    },
+    "Delete Row, Column or Table" : {
+
+    },
+    "Delete Table" : {
+
+    },
+    "Demote" : {
+
+    },
+    "Done" : {
+
+    },
+    "Double-tap to toggle done. Long-press for more states." : {
+
+    },
+    "Edit Date" : {
+
+    },
+    "Edit Tags" : {
+
+    },
+    "Header Row" : {
+
+    },
+    "Heading" : {
+
+    },
+    "Hide Keyboard" : {
+
+    },
+    "Insert Date" : {
+
+    },
+    "Insert Table" : {
+
+    },
+    "Loading..." : {
+
+    },
+    "Make To-Do" : {
+
+    },
+    "Next" : {
+
+    },
+    "Next Week" : {
+
+    },
+    "No additional text" : {
+
+    },
+    "No Note Selected" : {
+
+    },
+    "Notes" : {
+
+    },
+    "On This Heading" : {
+
+    },
+    "Org Source" : {
+
+    },
+    "Promote" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove #%@" : {
+
+    },
+    "Remove Date" : {
+
+    },
+    "Remove To-Do" : {
+
+    },
+    "Row %lld, column %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Row %1$lld, column %2$lld"
+          }
+        }
+      }
+    },
+    "Schedule" : {
+
+    },
+    "Scheduled: %@" : {
+
+    },
+    "Search notes and tags" : {
+
+    },
+    "Section" : {
+
+    },
+    "Show All #%@" : {
+
+    },
+    "State" : {
+
+    },
+    "Style" : {
+
+    },
+    "Subheading" : {
+
+    },
+    "Suggestions" : {
+
+    },
+    "Tag %@" : {
+
+    },
+    "Tags" : {
+
+    },
+    "Text Style" : {
+
+    },
+    "Time" : {
+
+    },
+    "To Do" : {
+
+    },
+    "To-do" : {
+
+    },
+    "To-Do State: %@" : {
+
+    },
+    "Today" : {
+
+    },
+    "Tomorrow" : {
+
+    },
+    "Try Again" : {
+
+    },
+    "Waiting" : {
+
+    },
+    "Will be saved as #%@" : {
+
+    },
+    "Write something…" : {
+
+    },
+    "Yesterday" : {
+
+    }
+  },
+  "version" : "1.0"
+}
