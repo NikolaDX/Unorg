@@ -73,6 +73,9 @@
     "Couldn't Load Notes" : {
 
     },
+    "Couldn't Open Journal" : {
+
+    },
     "Couldn't Open Notes" : {
 
     },
@@ -125,6 +128,9 @@
 
     },
     "Insert Table" : {
+
+    },
+    "Journal" : {
 
     },
     "Loading..." : {
@@ -240,6 +246,9 @@
 
     },
     "Will be saved as #%@" : {
+
+    },
+    "Write freely. Thoughts, worries, anything on your mind." : {
 
     },
     "Write something…" : {

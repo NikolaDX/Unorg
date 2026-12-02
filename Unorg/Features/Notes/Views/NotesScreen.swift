@@ -4,6 +4,7 @@ struct NotesScreen: View {
     @State private var viewModel = ViewModel()
     @State private var preferredColumn = NavigationSplitViewColumn.detail
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
+    @State private var journalNote: DailyNote?
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -11,22 +12,37 @@ struct NotesScreen: View {
             sidebar
         } detail: {
             if let note = viewModel.selectedNote {
-                OrgEditorView(
-                    title: note.title,
-                    subtitle: note.weekday,
-                    fileURL: note.fileURL,
-                    headingIndex: viewModel.selection?.headingIndex,
-                    onSave: { viewModel.noteDidSave($0, noteID: note.id) },
-                    onOpenTag: { tag in
-                        viewModel.showTag(tag)
-                        preferredColumn = .sidebar
-                        columnVisibility = .all
+                NavigationStack {
+                    OrgEditorView(
+                        title: note.title,
+                        subtitle: note.weekday,
+                        fileURL: note.fileURL,
+                        headingIndex: viewModel.selection?.headingIndex,
+                        onSave: { viewModel.noteDidSave($0, noteID: note.id) },
+                        onOpenTag: { tag in
+                            viewModel.showTag(tag)
+                            preferredColumn = .sidebar
+                            columnVisibility = .all
+                        }
+                    )
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button("Journal", systemImage: "book") {
+                                journalNote = note
+                            }
+                        }
                     }
-                )
+                    .navigationDestination(item: $journalNote) { note in
+                        JournalView(note: note)
+                    }
+                }
                 .id(note.id)
             } else {
                 ContentUnavailableView("No Note Selected", systemImage: "note.text")
             }
+        }
+        .onChange(of: viewModel.selection?.noteID) {
+            journalNote = nil
         }
         .task { await viewModel.load() }
         .task {

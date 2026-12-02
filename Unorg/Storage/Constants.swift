@@ -13,6 +13,8 @@ enum Layout {
 
 enum DocumentConstants {
     static let notesFolderName = "Notes"
+    static let journalFolderName = "Journal"
+    static let journalSuffix = "journal"
     static let fileExtension = "org"
     static let previewLength = 160
 }
