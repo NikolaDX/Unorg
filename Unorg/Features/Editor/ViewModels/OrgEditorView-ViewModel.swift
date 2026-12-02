@@ -287,22 +287,11 @@ extension OrgEditorView {
 
         private func setTodo(_ keyword: OrgTodoKeyword, at index: Int) {
             var block = document.blocks[index]
-            let wasDone = block.todo?.isDone ?? false
-
             if block.kind != .heading {
                 block.kind = .heading
                 block.level = suggestedTodoLevel(before: index)
             }
-            block.todo = keyword
-            if block.orgID == nil {
-                block.orgID = UUID().uuidString
-            }
-            
-            if keyword.isDone, !wasDone {
-                block.closed = OrgTimestamp(date: .now, includesTime: true, isActive: false)
-            } else if !keyword.isDone {
-                block.closed = nil
-            }
+            block.setTodo(keyword)
             document.blocks[index] = block
         }
 

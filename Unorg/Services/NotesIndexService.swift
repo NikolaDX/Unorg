@@ -15,6 +15,8 @@ final class NotesIndexService {
         let tags: [String]
         let effectiveTags: [String]
         let body: [String]
+        var scheduled: OrgTimestamp? = nil
+        var deadline: OrgTimestamp? = nil
 
         var isCompleted: Bool {
             todo?.isDone ?? false
@@ -62,14 +64,27 @@ final class NotesIndexService {
         return tags.filter { $0.name.localizedStandardContains(query) }
     }
 
+    var todoTags: [TagSummary] {
+        let names = Set(sectionsByNote.values.joined().filter { $0.todo != nil }.flatMap(\.effectiveTags).map { $0.lowercased() })
+        return tags.filter { names.contains($0.name) }
+    }
+
     func search(text: String, tags filterTags: [String]) -> SearchResults {
         let query = text.trimmingCharacters(in: .whitespaces)
-        let wantedTags = Set(filterTags.map { $0.lowercased() })
-        guard !query.isEmpty || !wantedTags.isEmpty else { return SearchResults() }
+        guard !query.isEmpty || !filterTags.isEmpty else { return SearchResults() }
+        return results(text: query, tags: filterTags) { _ in true }
+    }
 
+    func todos(text: String, tags filterTags: [String]) -> SearchResults {
+        results(text: text.trimmingCharacters(in: .whitespaces), tags: filterTags) { $0.todo != nil }
+    }
+
+    private func results(text query: String, tags filterTags: [String], including include: (Section) -> Bool) -> SearchResults {
+        let wantedTags = Set(filterTags.map { $0.lowercased() })
         var results = SearchResults()
         for noteID in sectionsByNote.keys.sorted(by: >) {
             let matches = (sectionsByNote[noteID] ?? []).filter { section in
+                guard include(section) else { return false }
                 guard wantedTags.isSubset(of: section.effectiveTags.map { $0.lowercased() }) else { return false }
                 guard !query.isEmpty else { return true }
                 return section.title.localizedStandardContains(query)
@@ -120,7 +135,9 @@ final class NotesIndexService {
                 todo: heading?.todo,
                 tags: heading?.tags ?? [],
                 effectiveTags: effectiveTags,
-                body: body
+                body: body,
+                scheduled: heading?.scheduled,
+                deadline: heading?.deadline
             ))
         }
 

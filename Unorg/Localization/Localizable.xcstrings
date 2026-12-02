@@ -106,6 +106,9 @@
     "Done" : {
 
     },
+    "Done (%lld)" : {
+
+    },
     "Double-tap to toggle done. Long-press for more states." : {
 
     },
@@ -151,10 +154,19 @@
     "No Note Selected" : {
 
     },
+    "No Tasks" : {
+
+    },
     "Notes" : {
 
     },
     "On This Heading" : {
+
+    },
+    "Open" : {
+
+    },
+    "Opens the note" : {
 
     },
     "Org Source" : {
@@ -194,6 +206,9 @@
     "Search notes and tags" : {
 
     },
+    "Search tasks and tags" : {
+
+    },
     "Section" : {
 
     },
@@ -218,6 +233,9 @@
     "Tags" : {
 
     },
+    "Tasks" : {
+
+    },
     "Text Style" : {
 
     },
@@ -236,10 +254,16 @@
     "Today" : {
 
     },
+    "Todos from all your notes appear here." : {
+
+    },
     "Tomorrow" : {
 
     },
     "Try Again" : {
+
+    },
+    "Unlock your journal" : {
 
     },
     "Waiting" : {

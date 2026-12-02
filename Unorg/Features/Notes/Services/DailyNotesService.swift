@@ -57,6 +57,16 @@ final class DailyNotesService {
         return note
     }
 
+    func setTodo(_ keyword: OrgTodoKeyword, noteID: DailyNote.ID, headingIndex: Int) async throws {
+        guard let note = notes.first(where: { $0.id == noteID }) else { return }
+        var document = try await documentService.load(from: note.fileURL)
+        let headings = document.blocks.indices.filter { document.blocks[$0].kind == .heading }
+        guard headings.indices.contains(headingIndex) else { return }
+        document.blocks[headings[headingIndex]].setTodo(keyword)
+        try await documentService.save(document, to: note.fileURL)
+        noteDidSave(noteID, document: document)
+    }
+
     func noteDidSave(_ noteID: DailyNote.ID, document: OrgDocument) {
         guard let position = notes.firstIndex(where: { $0.id == noteID }) else { return }
         notes[position].preview = document.plainTextPreview(maxLength: DocumentConstants.previewLength)

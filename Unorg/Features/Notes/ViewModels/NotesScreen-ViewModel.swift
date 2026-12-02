@@ -16,7 +16,14 @@ extension NotesScreen {
             let notes: [DailyNote]
         }
 
-        var selection: SidebarItem?
+        var selection: SidebarItem? {
+            didSet {
+                if selection != nil {
+                    isShowingTasks = false
+                }
+            }
+        }
+        var isShowingTasks = false
         var searchText = ""
         var searchTags: [TagToken] = []
         var showsTags = true
@@ -101,6 +108,17 @@ extension NotesScreen {
             }
         }
 
+        // MARK: - Tasks
+
+        func showTasks() {
+            selection = nil
+            isShowingTasks = true
+        }
+
+        func open(_ section: NotesIndexService.Section) {
+            selection = .section(noteID: section.noteID, headingIndex: section.headingIndex)
+        }
+
         private var trimmedSearchText: String {
             searchText.trimmingCharacters(in: .whitespaces)
         }
@@ -126,7 +144,7 @@ extension NotesScreen {
             do {
                 let today = try await service.ensureNote()
                 guard today.id != todayNoteID else { return }
-                let wasOnToday = selection == nil || selection?.noteID == todayNoteID
+                let wasOnToday = !isShowingTasks && (selection == nil || selection?.noteID == todayNoteID)
                 todayNoteID = today.id
                 if wasOnToday {
                     selection = .note(today.id)

@@ -11,7 +11,9 @@ struct NotesScreen: View {
         NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $preferredColumn) {
             sidebar
         } detail: {
-            if let note = viewModel.selectedNote {
+            if viewModel.isShowingTasks {
+                TasksScreen(onOpen: { viewModel.open($0) })
+            } else if let note = viewModel.selectedNote {
                 NavigationStack {
                     OrgEditorView(
                         title: note.title,
@@ -28,7 +30,11 @@ struct NotesScreen: View {
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
                             Button("Journal", systemImage: "book") {
-                                journalNote = note
+                                Task {
+                                    if await JournalAuthenticator.shared.authenticate() {
+                                        journalNote = note
+                                    }
+                                }
                             }
                         }
                     }
@@ -109,6 +115,14 @@ struct NotesScreen: View {
             }
         }
         .navigationTitle("Notes")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Tasks", systemImage: "checklist") {
+                    viewModel.showTasks()
+                    preferredColumn = .detail
+                }
+            }
+        }
     }
 
     // MARK: - Browsing
@@ -117,7 +131,7 @@ struct NotesScreen: View {
     private var browseContent: some View {
         if !viewModel.tags.isEmpty {
             Section("Tags", isExpanded: $viewModel.showsTags) {
-                tagCloud(viewModel.tags) { viewModel.showTag($0) }
+                TagCloud(tags: viewModel.tags) { viewModel.showTag($0) }
             }
         }
 
@@ -139,7 +153,7 @@ struct NotesScreen: View {
 
         if !viewModel.matchingTags.isEmpty {
             Section("Tags") {
-                tagCloud(viewModel.matchingTags) { viewModel.addSearchTag($0) }
+                TagCloud(tags: viewModel.matchingTags) { viewModel.addSearchTag($0) }
             }
         }
 
@@ -171,21 +185,6 @@ struct NotesScreen: View {
     private func item(for section: NotesIndexService.Section) -> SidebarItem {
         guard let headingIndex = section.headingIndex else { return .note(section.noteID) }
         return .section(noteID: section.noteID, headingIndex: headingIndex)
-    }
-
-    private func tagCloud(_ tags: [NotesIndexService.TagSummary], action: @escaping (String) -> Void) -> some View {
-        FlowLayout() {
-            ForEach(tags) { tag in
-                Button {
-                    action(tag.name)
-                } label: {
-                    TagChip(name: tag.name)
-                }
-                .accessibilityLabel("#\(tag.name), \(tag.count) headings")
-            }
-        }
-        .buttonStyle(.borderless)
-        .padding(.vertical, 4)
     }
 }
 

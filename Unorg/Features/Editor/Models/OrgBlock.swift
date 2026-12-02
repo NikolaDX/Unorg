@@ -93,6 +93,19 @@ struct OrgBlock: Identifiable, Hashable {
         }
     }
 
+    mutating func setTodo(_ keyword: OrgTodoKeyword) {
+        let wasDone = todo?.isDone ?? false
+        todo = keyword
+        if orgID == nil {
+            orgID = UUID().uuidString
+        }
+        if keyword.isDone, !wasDone {
+            closed = OrgTimestamp(date: .now, includesTime: true, isActive: false)
+        } else if !keyword.isDone {
+            closed = nil
+        }
+    }
+
     mutating func convertToParagraph() {
         kind = .paragraph
         level = 0
