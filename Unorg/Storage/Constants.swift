@@ -16,6 +16,10 @@ enum AgendaConstants {
     static let listPageDays = 14
     static let maxCalendarZoom: CGFloat = 4
     static let monthPickerYearRange = 50
+    static let globeColumnAngle: CGFloat = 0.36
+    static let globeRowAngle: CGFloat = 0.36
+    static let globeWindowWeeks = 6
+    static let globeAnimatedJumpWeeks = 8
 }
 
 enum DocumentConstants {

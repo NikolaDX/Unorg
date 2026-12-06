@@ -28,10 +28,20 @@ struct AgendaEntry: Identifiable, Hashable {
         return false
     }
 
+    var isUpcoming: Bool {
+        if case .upcoming = status { return true }
+        return false
+    }
+
+    var isCarriedOver: Bool {
+        !Calendar.current.isDate(date, inSameDayAs: day)
+    }
+
     var systemImage: String {
+        if isUpcoming { return "exclamationmark.triangle.fill" }
         switch kind {
-        case .scheduled: "calendar"
-        case .deadline: "flag.fill"
+        case .scheduled: return "calendar"
+        case .deadline: return "flag.fill"
         }
     }
 

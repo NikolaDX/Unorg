@@ -34,6 +34,12 @@
         }
       }
     },
+    "^[%lld item](inflect: true)" : {
+
+    },
+    "+%lld" : {
+
+    },
     "+%lld more" : {
 
     },
@@ -127,6 +133,9 @@
     "Double-tap to toggle done. Long-press for more states." : {
 
     },
+    "Drag the globe or tap a day to see its tasks." : {
+
+    },
     "Due in %lldd" : {
 
     },
@@ -134,6 +143,12 @@
 
     },
     "Edit Tags" : {
+
+    },
+    "Globe" : {
+
+    },
+    "Go to %@" : {
 
     },
     "Header Row" : {
@@ -203,6 +218,12 @@
 
     },
     "Org Source" : {
+
+    },
+    "Overdue · Deadlines" : {
+
+    },
+    "Overdue · Scheduled" : {
 
     },
     "Overdue by %lldd" : {
@@ -281,6 +302,9 @@
     "Suggestions" : {
 
     },
+    "Swipe up or down to change the day" : {
+
+    },
     "Tag %@" : {
 
     },
@@ -326,7 +350,10 @@
     "Unlock your journal" : {
 
     },
-    "View" : {
+    "Unorg" : {
+
+    },
+    "Upcoming Deadlines" : {
 
     },
     "Waiting" : {

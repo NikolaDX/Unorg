@@ -6,6 +6,7 @@ extension AgendaScreen {
     final class ViewModel {
         private(set) var displayedMonth = ViewModel.startOfMonth(for: .now)
         private(set) var listDayCount = AgendaConstants.listPageDays
+        private(set) var todayRequest = UUID()
 
         private let agenda: AgendaService
         private let service: DailyNotesService
@@ -44,12 +45,17 @@ extension AgendaScreen {
             displayedMonth = Self.startOfMonth(for: month)
         }
 
+        func days(from start: Date, count: Int) -> [AgendaDay] {
+            agenda.days(from: start, count: count, includingEmpty: true)
+        }
+
         func showMonth(_ date: Date) {
             displayedMonth = Self.startOfMonth(for: date)
         }
 
         func goToToday() {
             displayedMonth = Self.startOfMonth(for: .now)
+            todayRequest = UUID()
         }
 
         func note(for id: DailyNote.ID) -> DailyNote? {

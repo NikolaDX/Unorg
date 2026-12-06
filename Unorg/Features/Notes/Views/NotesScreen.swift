@@ -124,7 +124,7 @@ struct NotesScreen: View {
                 }
             }
         }
-        .navigationTitle("Notes")
+        .navigationTitle("Unorg")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Agenda", systemImage: "calendar") {

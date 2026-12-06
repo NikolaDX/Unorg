@@ -13,31 +13,43 @@ struct TaskRow: View {
                 TodoCheckbox(keyword: todo, onToggle: onToggle, onSelect: onSelect)
             }
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(section.title)
                     .font(.body)
                     .strikethrough(section.isCompleted)
                     .foregroundStyle(section.isCompleted ? .secondary : .primary)
                     .lineLimit(2)
 
-                if dateTitle != nil || hasPlanning || !section.effectiveTags.isEmpty {
-                    FlowLayout(spacing: 4, lineSpacing: 4) {
-                        if let dateTitle {
-                            Text(dateTitle)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                if !section.effectiveTags.isEmpty || (!hasPlanning && dateTitle != nil) {
+                    HStack(spacing: 8) {
+                        if !section.effectiveTags.isEmpty {
+                            FlowLayout(spacing: 4, lineSpacing: 4) {
+                                ForEach(section.effectiveTags, id: \.self) { tag in
+                                    TagChip(name: tag)
+                                }
+                            }
                         }
-                        if let scheduled = section.scheduled, !section.isCompleted {
-                            planningChip(scheduled.displayString, systemImage: "calendar", tint: .accentColor)
+                        if !hasPlanning {
+                            Spacer(minLength: 0)
+                            noteDate
+                        }
+                    }
+                }
+
+                if hasPlanning {
+                    HStack(spacing: 10) {
+                        if let scheduled = section.scheduled {
+                            planningLabel(scheduled.displayString, systemImage: "calendar", tint: .accentColor)
                                 .accessibilityLabel("Scheduled: \(scheduled.displayString)")
                         }
-                        if let deadline = section.deadline, !section.isCompleted {
-                            planningChip(deadline.displayString, systemImage: "flag.fill", tint: deadline.isPast ? .red : .orange)
+                        if let deadline = section.deadline {
+                            planningLabel(deadline.displayString, systemImage: "flag.fill", tint: deadline.isPast ? .red : .orange)
                                 .accessibilityLabel("Deadline: \(deadline.displayString)")
                         }
-                        ForEach(section.effectiveTags, id: \.self) { tag in
-                            TagChip(name: tag)
-                        }
+
+                        Spacer(minLength: 8)
+
+                        noteDate
                     }
                 }
             }
@@ -51,17 +63,25 @@ struct TaskRow: View {
         .padding(.vertical, 2)
     }
 
+    @ViewBuilder
+    private var noteDate: some View {
+        if let dateTitle {
+            Text(dateTitle)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+    }
+
     private var hasPlanning: Bool {
         !section.isCompleted && (section.scheduled != nil || section.deadline != nil)
     }
 
-    private func planningChip(_ title: String, systemImage: String, tint: Color) -> some View {
+    private func planningLabel(_ title: String, systemImage: String, tint: Color) -> some View {
         Label(title, systemImage: systemImage)
-            .font(.caption.weight(.medium))
+            .font(.caption.weight(.semibold))
             .foregroundStyle(tint)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(tint.opacity(0.12), in: .capsule)
+            .lineLimit(1)
     }
 }
 

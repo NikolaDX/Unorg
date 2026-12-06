@@ -7,7 +7,6 @@ struct AgendaCalendarView: View {
     @State private var zoom: CGFloat = 1
     @State private var viewportState = ViewportState()
     @State private var position = ScrollPosition()
-    @State private var isPickingMonth = false
 
     @ScaledMetric(relativeTo: .caption) private var chipHeight: CGFloat = 20
     @ScaledMetric(relativeTo: .callout) private var dayHeaderHeight: CGFloat = 26
@@ -17,7 +16,11 @@ struct AgendaCalendarView: View {
         let days = viewModel.monthGrid
 
         VStack(spacing: 0) {
-            header
+            AgendaMonthHeader(
+                month: viewModel.displayedMonth,
+                onPick: { viewModel.showMonth($0) },
+                onMove: { viewModel.moveMonth(by: $0) }
+            )
 
             Divider()
 
@@ -51,50 +54,6 @@ struct AgendaCalendarView: View {
                 }
             }
         }
-    }
-
-    private var header: some View {
-        HStack(spacing: 12) {
-            Button {
-                isPickingMonth = true
-            } label: {
-                HStack(spacing: 6) {
-                    Text(viewModel.displayedMonth.formatted(.dateTime.month(.wide).year()))
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Image(systemName: "chevron.down")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.tint)
-                }
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint("Choose a month and year")
-            .popover(isPresented: $isPickingMonth) {
-                MonthPicker(month: viewModel.displayedMonth) { date in
-                    viewModel.showMonth(date)
-                }
-                .presentationCompactAdaptation(.popover)
-            }
-
-            Spacer()
-
-            Group {
-                Button("Previous Month", systemImage: "chevron.left") {
-                    viewModel.moveMonth(by: -1)
-                }
-                Button("Next Month", systemImage: "chevron.right") {
-                    viewModel.moveMonth(by: 1)
-                }
-            }
-            .labelStyle(.iconOnly)
-            .font(.title3.weight(.semibold))
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.circle)
-            .controlSize(.large)
-        }
-        .padding(.horizontal)
-        .padding(.vertical, 8)
     }
 
     private func grid(_ days: [AgendaDay], size: CGSize, viewport: CGSize) -> some View {
