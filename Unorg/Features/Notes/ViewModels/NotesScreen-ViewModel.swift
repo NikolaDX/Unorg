@@ -10,6 +10,12 @@ extension NotesScreen {
             case loaded
         }
 
+        enum Detail {
+            case note
+            case tasks
+            case agenda
+        }
+
         struct MonthSection: Identifiable {
             let id: String
             let title: String
@@ -19,11 +25,11 @@ extension NotesScreen {
         var selection: SidebarItem? {
             didSet {
                 if selection != nil {
-                    isShowingTasks = false
+                    detail = .note
                 }
             }
         }
-        var isShowingTasks = false
+        private(set) var detail = Detail.note
         var searchText = ""
         var searchTags: [TagToken] = []
         var showsTags = true
@@ -108,11 +114,11 @@ extension NotesScreen {
             }
         }
 
-        // MARK: - Tasks
+        // MARK: - Tasks & agenda
 
-        func showTasks() {
+        func show(_ detail: Detail) {
             selection = nil
-            isShowingTasks = true
+            self.detail = detail
         }
 
         func open(_ section: NotesIndexService.Section) {
@@ -144,7 +150,7 @@ extension NotesScreen {
             do {
                 let today = try await service.ensureNote()
                 guard today.id != todayNoteID else { return }
-                let wasOnToday = !isShowingTasks && (selection == nil || selection?.noteID == todayNoteID)
+                let wasOnToday = detail == .note && (selection == nil || selection?.noteID == todayNoteID)
                 todayNoteID = today.id
                 if wasOnToday {
                     selection = .note(today.id)

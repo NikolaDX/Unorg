@@ -93,12 +93,23 @@ struct OrgBlock: Identifiable, Hashable {
         }
     }
 
+    var isRepeating: Bool {
+        scheduled?.repeater != nil || deadline?.repeater != nil
+    }
+
     mutating func setTodo(_ keyword: OrgTodoKeyword) {
         let wasDone = todo?.isDone ?? false
-        todo = keyword
         if orgID == nil {
             orgID = UUID().uuidString
         }
+        if keyword == .done, !wasDone, isRepeating {
+            scheduled = scheduled?.repeated()
+            deadline = deadline?.repeated()
+            setProperty("LAST_REPEAT", to: OrgTimestamp(date: .now, includesTime: true, isActive: false).orgString)
+            todo = .todo
+            return
+        }
+        todo = keyword
         if keyword.isDone, !wasDone {
             closed = OrgTimestamp(date: .now, includesTime: true, isActive: false)
         } else if !keyword.isDone {

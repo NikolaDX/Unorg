@@ -34,6 +34,9 @@
         }
       }
     },
+    "+%lld more" : {
+
+    },
     "Add" : {
 
     },
@@ -55,13 +58,22 @@
     "Add Tag" : {
 
     },
+    "Agenda" : {
+
+    },
     "All Tags" : {
 
     },
     "Body" : {
 
     },
+    "Calendar" : {
+
+    },
     "Cancelled" : {
+
+    },
+    "Choose a month and year" : {
 
     },
     "Completed (%lld)" : {
@@ -83,6 +95,9 @@
 
     },
     "Deadline" : {
+
+    },
+    "Deadline %@" : {
 
     },
     "Deadline: %@" : {
@@ -112,6 +127,9 @@
     "Double-tap to toggle done. Long-press for more states." : {
 
     },
+    "Due in %lldd" : {
+
+    },
     "Edit Date" : {
 
     },
@@ -136,13 +154,22 @@
     "Journal" : {
 
     },
+    "List" : {
+
+    },
     "Loading..." : {
 
     },
     "Make To-Do" : {
 
     },
+    "Month" : {
+
+    },
     "Next" : {
+
+    },
+    "Next Month" : {
 
     },
     "Next Week" : {
@@ -160,16 +187,28 @@
     "Notes" : {
 
     },
+    "Nothing Scheduled" : {
+
+    },
     "On This Heading" : {
 
     },
     "Open" : {
 
     },
+    "Open Note" : {
+
+    },
     "Opens the note" : {
 
     },
     "Org Source" : {
+
+    },
+    "Overdue by %lldd" : {
+
+    },
+    "Previous Month" : {
 
     },
     "Promote" : {
@@ -200,6 +239,18 @@
     "Schedule" : {
 
     },
+    "Scheduled" : {
+
+    },
+    "Scheduled %@" : {
+
+    },
+    "Scheduled %lldd ago" : {
+
+    },
+    "Scheduled tasks and deadlines from your notes appear here." : {
+
+    },
     "Scheduled: %@" : {
 
     },
@@ -213,6 +264,9 @@
 
     },
     "Show All #%@" : {
+
+    },
+    "Show More Days" : {
 
     },
     "State" : {
@@ -254,16 +308,25 @@
     "Today" : {
 
     },
+    "Today · %@" : {
+
+    },
     "Todos from all your notes appear here." : {
 
     },
     "Tomorrow" : {
 
     },
+    "Tomorrow · %@" : {
+
+    },
     "Try Again" : {
 
     },
     "Unlock your journal" : {
+
+    },
+    "View" : {
 
     },
     "Waiting" : {
@@ -278,7 +341,13 @@
     "Write something…" : {
 
     },
+    "Year" : {
+
+    },
     "Yesterday" : {
+
+    },
+    "Zooms in to show all items" : {
 
     }
   },

@@ -1,4 +1,4 @@
-import CoreGraphics
+import Foundation
 
 enum Layout {
     static let editorHorizontalPadding: CGFloat = 20
@@ -9,6 +9,13 @@ enum Layout {
     static let todoCheckboxSpacing: CGFloat = 10
     static let toolbarButtonSize: CGFloat = 44
     static let tableCellMinWidth: CGFloat = 96
+}
+
+enum AgendaConstants {
+    static let deadlineWarningDays = 7
+    static let listPageDays = 14
+    static let maxCalendarZoom: CGFloat = 4
+    static let monthPickerYearRange = 50
 }
 
 enum DocumentConstants {

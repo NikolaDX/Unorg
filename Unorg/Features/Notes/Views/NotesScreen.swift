@@ -11,40 +11,13 @@ struct NotesScreen: View {
         NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $preferredColumn) {
             sidebar
         } detail: {
-            if viewModel.isShowingTasks {
+            switch viewModel.detail {
+            case .tasks:
                 TasksScreen(onOpen: { viewModel.open($0) })
-            } else if let note = viewModel.selectedNote {
-                NavigationStack {
-                    OrgEditorView(
-                        title: note.title,
-                        subtitle: note.weekday,
-                        fileURL: note.fileURL,
-                        headingIndex: viewModel.selection?.headingIndex,
-                        onSave: { viewModel.noteDidSave($0, noteID: note.id) },
-                        onOpenTag: { tag in
-                            viewModel.showTag(tag)
-                            preferredColumn = .sidebar
-                            columnVisibility = .all
-                        }
-                    )
-                    .toolbar {
-                        ToolbarItem(placement: .primaryAction) {
-                            Button("Journal", systemImage: "book") {
-                                Task {
-                                    if await JournalAuthenticator.shared.authenticate() {
-                                        journalNote = note
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    .navigationDestination(item: $journalNote) { note in
-                        JournalView(note: note)
-                    }
-                }
-                .id(note.id)
-            } else {
-                ContentUnavailableView("No Note Selected", systemImage: "note.text")
+            case .agenda:
+                AgendaScreen(onOpen: { viewModel.open($0) })
+            case .note:
+                noteDetail
             }
         }
         .onChange(of: viewModel.selection?.noteID) {
@@ -60,6 +33,43 @@ struct NotesScreen: View {
             if phase == .active {
                 Task { await viewModel.refreshForToday() }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var noteDetail: some View {
+        if let note = viewModel.selectedNote {
+            NavigationStack {
+                OrgEditorView(
+                    title: note.title,
+                    subtitle: note.weekday,
+                    fileURL: note.fileURL,
+                    headingIndex: viewModel.selection?.headingIndex,
+                    onSave: { viewModel.noteDidSave($0, noteID: note.id) },
+                    onOpenTag: { tag in
+                        viewModel.showTag(tag)
+                        preferredColumn = .sidebar
+                        columnVisibility = .all
+                    }
+                )
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Journal", systemImage: "book") {
+                            Task {
+                                if await JournalAuthenticator.shared.authenticate() {
+                                    journalNote = note
+                                }
+                            }
+                        }
+                    }
+                }
+                .navigationDestination(item: $journalNote) { note in
+                    JournalView(note: note)
+                }
+            }
+            .id(note.id)
+        } else {
+            ContentUnavailableView("No Note Selected", systemImage: "note.text")
         }
     }
 
@@ -117,8 +127,14 @@ struct NotesScreen: View {
         .navigationTitle("Notes")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                Button("Agenda", systemImage: "calendar") {
+                    viewModel.show(.agenda)
+                    preferredColumn = .detail
+                }
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button("Tasks", systemImage: "checklist") {
-                    viewModel.showTasks()
+                    viewModel.show(.tasks)
                     preferredColumn = .detail
                 }
             }

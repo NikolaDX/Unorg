@@ -235,8 +235,8 @@ extension OrgEditorView {
         }
 
         func focusEnd() {
-            if let last = document.blocks.last, last.kind == .paragraph {
-                requestFocus(last.id, offset: (last.text as NSString).length)
+            if let last = document.blocks.last, last.kind == .paragraph, last.text.isEmpty {
+                requestFocus(last.id, offset: 0)
             } else {
                 let paragraph = OrgBlock.paragraph()
                 document.blocks.append(paragraph)

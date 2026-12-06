@@ -6,6 +6,7 @@ struct OrgEditorView: View {
     let headingIndex: Int?
 
     @State private var viewModel: ViewModel
+    @State private var viewportHeight: CGFloat = 0
     @Environment(\.scenePhase) private var scenePhase
 
     init(
@@ -88,21 +89,25 @@ struct OrgEditorView: View {
     private var editor: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: Layout.blockSpacing) {
-                    ForEach(viewModel.document.blocks) { block in
-                        BlockRow(block: block, viewModel: viewModel)
-                            .id(block.id)
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: Layout.blockSpacing) {
+                        ForEach(viewModel.document.blocks) { block in
+                            BlockRow(block: block, viewModel: viewModel)
+                                .id(block.id)
+                        }
                     }
-                }
-                .padding(.horizontal, Layout.editorHorizontalPadding)
-                .padding(.top, 8)
+                    .padding(.horizontal, Layout.editorHorizontalPadding)
+                    .padding(.top, 8)
 
-                Color.clear
-                    .frame(height: 240)
-                    .contentShape(.rect)
-                    .onTapGesture { viewModel.focusEnd() }
-                    .accessibilityHidden(true)
+                    Color.clear
+                        .frame(maxWidth: .infinity, minHeight: 240, maxHeight: .infinity)
+                        .contentShape(.rect)
+                        .onTapGesture { viewModel.focusEnd() }
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: viewportHeight)
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: viewModel.scrollRequest) { _, request in
                 guard let request else { return }
